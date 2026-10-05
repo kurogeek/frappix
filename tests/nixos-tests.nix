@@ -3,7 +3,7 @@ let
   inherit (inputs.cells.src) pkgs nixos;
   inherit (inputs.nixpkgs) lib;
 
-  site = "testproject.local";
+  site = "erp.frx.localhost"; # testrig overrides networking.domain to frx.localhost
   project = "TestProject";
   nixos-lib = import (nixpkgs + /nixos/lib) {inherit (nixpkgs) system;};
 
