@@ -7,14 +7,14 @@
 }:
 buildPythonPackage rec {
   pname = "razorpay-python";
-  version = "1.4.1";
+  version = "2.0.1";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "razorpay";
     repo = "razorpay-python";
-    rev = "v${version}";
-    hash = "sha256-PXfyPC4/5MZdnU6hhRS+R3PFybp0TeQbnV5VJt0n+uI=";
+    rev = "8960507a29854c8a484d130139179c2429c2f45c";
+    hash = "sha256-S32S1Iq7kKklnlTZp3F8JcIazvthEJNnfv5pwc4YPQ0=";
   };
 
   propagatedBuildInputs = [

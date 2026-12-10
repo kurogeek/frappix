@@ -19,7 +19,7 @@ buildPythonPackage rec {
 
   src = mkAssets {
     inherit (appSources.frappe) pname src version;
-    yarnHash = "sha256-hpJXk8R2FTiECJQb/gxNwe3KMX3W1xkHdD0hSFJvzsU=";
+    yarnHash = "sha256-BgxxkYSFZJjLTu2ftFk5Wayc89BmoVCwfa8GBjZn4UY=";
   };
 
   passthru =
@@ -231,6 +231,10 @@ buildPythonPackage rec {
     "tinycss2"
     "duckdb"
     "pyarrow"
+    # - fonttools>=4.68.0 not satisfied by version 4.63.0
+    "fonttools"
+    # - gitpython~=3.2.1 not satisfied by version 3.1.58
+    "gitpython"
   ];
 
   pythonRemoveDeps = [

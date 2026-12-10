@@ -11,7 +11,7 @@
   pname,
   src,
   version,
-  yarnHash,
+  yarnHash ? "",
   ...
 }: let
   yarnLock = "${src}/yarn.lock";

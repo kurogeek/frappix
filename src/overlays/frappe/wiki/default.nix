@@ -16,7 +16,10 @@ buildPythonPackage rec {
   pname = "wiki";
   version = "3.x-dev";
 
-  src = mkAssets appSources.wiki;
+  src = mkAssets (appSources.wiki
+    // {
+      yarnHash = "sha256-6AFwRgk1Cl3etfj8cYeh8xEtAKl2WKnsGPZN1f7hK0o=";
+    });
   inherit (appSources.wiki) passthru;
 
   nativeBuildInputs = [

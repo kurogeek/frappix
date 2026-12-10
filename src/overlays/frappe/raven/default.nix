@@ -16,7 +16,10 @@ buildPythonPackage rec {
     format
     ;
 
-  src = mkAssets appSources.raven;
+  src = mkAssets (appSources.raven
+    // {
+      yarnHash = "sha256-+HsZLOhCZA5ZiNVvkO33Ib9BWTShkCJRVoiEgbT3t8A=";
+    });
   inherit (appSources.raven) passthru;
 
   nativeBuildInputs = [

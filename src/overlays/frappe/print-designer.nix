@@ -16,7 +16,10 @@ buildPythonPackage rec {
     format
     ;
 
-  src = mkAssets appSources.print-designer;
+  src = mkAssets (appSources.print-designer
+    // {
+      yarnHash = "sha256-m6NYe84aJMos8ilSlLi62HxfTLWEBRRMS1U3lqQ/+XM=";
+    });
   inherit (appSources.print-designer) passthru;
 
   nativeBuildInputs = [
@@ -31,6 +34,10 @@ buildPythonPackage rec {
   ];
 
   pythonRelaxDeps = [
+    # - pypng~=0.20220715.0 not satisfied by version 0.20250521.0
+    "pypng"
+    # - python-barcode~=0.15.1 not satisfied by version 0.16.1
+    "python-barcode"
   ];
 
   # would require frappe, but since frappe is almost certainly customized,
